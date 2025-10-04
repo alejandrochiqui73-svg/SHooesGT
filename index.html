@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Tienda de Ropa</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #FFA4E2;
+      overflow-x: hidden; /* evita scroll lateral */
+    }
+
+    header {
+      background-color: #D7B5CD;
+      color: black;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .botones-categorias {
+      text-align: center;
+      margin: 30px 0 10px;
+    }
+
+    .categoria-btn {
+      padding: 12px 20px;
+      margin: 10px;
+      background-color: #007bff;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .categoria-btn:hover {
+      background-color: #0056b3;
+    }
+
+    .productos {
+      display: none; /* Oculto al inicio */
+      flex-wrap: wrap;
+      padding: 20px;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .producto {
+      flex: 1 1 220px; /* mínimo 220px y se ajusta */
+      max-width: 300px;
+      padding: 15px;
+      text-align: center;
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+
+    .producto:hover {
+      transform: scale(1.05);
+    }
+
+    .producto img {
+      width: 100%;  /* ocupa todo el ancho del div */
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .producto h2 {
+      font-size: 18px;
+      margin: 10px 0;
+    }
+
+    .producto p {
+      font-weight: bold;
+      color: #333;
+    }
+
+    .boton-contacto {
+      display: inline-block;
+      margin-top: 10px;
+      background-color: #25D366;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    .boton-contacto:hover {
+      background-color: #1ebe5d;
+    }
+
+    .boton-instagram {
+      display: inline-block;
+      margin-top: 8px;
+      background-color: #E1306C;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    .boton-instagram:hover {
+      background-color: #c22b5c;
+    }
+
+    /* 📱 Ajustes para pantallas móviles */
+    @media (max-width: 600px) {
+      .categoria-btn {
+        width: 90%;   /* botones grandes en móvil */
+        font-size: 14px;
+      }
+
+      .producto {
+        flex: 1 1 100%; /* cada producto ocupa todo el ancho */
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Mi Tienda de Ropa</h1>
+  </header>
+
+  <!-- Botones de categorías -->
+  <div class="botones-categorias">
+    <button class="categoria-btn" onclick="mostrarProductos('adulto')">Ver Ropa de Adulto</button>
+    <button class="categoria-btn" onclick="mostrarProductos('nina')">Ver Ropa de Niña</button>
+  </div>
+
+  <!-- Contenedor de productos -->
+  <main>
+    <section id="productos-container" class="productos">
+      <!-- Aquí se mostrarán los productos -->
+    </section>
+  </main>
+
+  <script>
+    // ⚙️ CONFIGURA AQUÍ TU CONTACTO
+    const numeroWhatsApp = "50258536670"; // WhatsApp (con código de país)
+    const usuarioInstagram = "jerzp16"; // Instagram (sin @)
+
+    // 🧥 Productos de adulto
+    const productosAdulto = [
+      {
+        nombre: "Camiseta Blanca Adulto",
+        precio: 25,
+        imagen: "https://via.placeholder.com/200x200?text=Adulto+-+Camiseta"
+      },
+      {
+        nombre: "Pantalón Jeans Hombre",
+        precio: 45,
+        imagen: "https://style.shockvisual.net/wp-content/uploads/2022/10/flat-lay-of-female-summer-outfit-pink-pastel-color-2022-08-01-03-44-38-utc-min.jpg"
+      }
+    ];
+
+    // 👧 Productos de niña
+    const productosNina = [
+      {
+        nombre: "Vestido Rosa Niña",
+        precio: 30,
+        imagen: "https://via.placeholder.com/200x200?text=Vestido+Ni%C3%B1a"
+      },
+      {
+        nombre: "Conjunto Verano Niña",
+        precio: 35,
+        imagen: "https://via.placeholder.com/200x200?text=Conjunto+Ni%C3%B1a"
+      }
+    ];
+
+    function mostrarProductos(categoria) {
+      const contenedor = document.getElementById('productos-container');
+      contenedor.innerHTML = ''; // Limpiar antes de mostrar nuevos productos
+      contenedor.style.display = 'flex';
+
+      // Elegir la categoría correcta
+      let lista = [];
+      if (categoria === 'adulto') {
+        lista = productosAdulto;
+      } else if (categoria === 'nina') {
+        lista = productosNina;
+      }
+
+      // Si no hay productos
+      if (lista.length === 0) {
+        contenedor.innerHTML = "<p>No hay productos disponibles en esta categoría.</p>";
+        return;
+      }
+
+      // Mostrar los productos
+      lista.forEach(producto => {
+        const mensaje = `Hola, estoy interesado en "${producto.nombre}" que vi en tu tienda.`;
+        const urlWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensaje)}`;
+        const urlInstagram = `https://instagram.com/${usuarioInstagram}`;
+
+        const div = document.createElement('div');
+        div.className = 'producto';
+        div.innerHTML = `
+          <img src="${producto.imagen}" alt="${producto.nombre}">
+          <h2>${producto.nombre}</h2>
+          <p>$${producto.precio}</p>
+          <a href="${urlWhatsApp}" target="_blank" class="boton-contacto">Me interesa</a><br>
+          <a href="${urlInstagram}" target="_blank" class="boton-instagram">Instagram</a>
+        `;
+        contenedor.appendChild(div);
+      });
+    }
+  </script>
+
+</body>
+</html>
